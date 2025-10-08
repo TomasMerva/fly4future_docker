@@ -9,9 +9,20 @@
     // "workspaceMount": "source=${localWorkspaceFolder}/ros_ws,target=/home/ros/ros_ws,type=bind",
     "mounts": [
         "source=${localWorkspaceFolder}/ros_ws/src,target=/home/ros/ros_ws/src,type=bind",
+        "source=/home/tomas/repos/fly4future/robosurv_core,target=/home/ros/ros_ws/src/robosurv_core,type=bind",
         "source=${localWorkspaceFolder}/bags,target=/home/ros/bags,type=bind",
         "source=${localWorkspaceFolder}/logs,target=/home/ros/logs,type=bind"
     ],
+    "runArgs": [
+        "--net=host", // Use host network for easier ROS/GUI communication
+        "-e",
+        "DISPLAY=${env:DISPLAY}", // Pass the host's DISPLAY variable
+        "-v",
+        "/tmp/.X11-unix:/tmp/.X11-unix" // Mount the X11 socket
+    ],
+    "containerEnv": {
+        "DISPLAY": "${env:DISPLAY}"
+    },
     "customizations": {
         "vscode": {
             "extensions": [
