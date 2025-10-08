@@ -1,0 +1,27 @@
+{
+    "name": "Robosurv ROS Noetic Development Container",
+    "privileged": true,
+    "remoteUser": "ros",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "workspaceFolder": "/home/ros/ros_ws",
+    // "workspaceMount": "source=${localWorkspaceFolder}/ros_ws,target=/home/ros/ros_ws,type=bind",
+    "mounts": [
+        "source=${localWorkspaceFolder}/ros_ws/src,target=/home/ros/ros_ws/src,type=bind",
+        "source=${localWorkspaceFolder}/bags,target=/home/ros/bags,type=bind",
+        "source=${localWorkspaceFolder}/logs,target=/home/ros/logs,type=bind"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "llvm-vs-code-extensions.vscode-clangd",
+                "ms-python.python",
+                "ms-vscode.cpptools",
+                "redhat.vscode-xml",
+                "twxs.cmake"
+            ]
+        }
+    },
+    "postCreateCommand": "cd ~/ros_ws"
+}
