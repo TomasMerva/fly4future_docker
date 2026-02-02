@@ -1,15 +1,13 @@
 {
-    "name": "Robosurv ROS Noetic Development Container",
+    "name": "Robosurv ROS Humble Development Container",
     "privileged": true,
     "remoteUser": "ros",
     "build": {
         "dockerfile": "Dockerfile"
     },
     "workspaceFolder": "/home/ros/ros_ws",
-    // "workspaceMount": "source=${localWorkspaceFolder}/ros_ws,target=/home/ros/ros_ws,type=bind",
     "mounts": [
         "source=${localWorkspaceFolder}/ros_ws/src,target=/home/ros/ros_ws/src,type=bind",
-        "source=/home/tomas/repos/fly4future/robosurv_core,target=/home/ros/ros_ws/src/robosurv_core,type=bind",
         "source=${localWorkspaceFolder}/bags,target=/home/ros/bags,type=bind",
         "source=${localWorkspaceFolder}/logs,target=/home/ros/logs,type=bind"
     ],

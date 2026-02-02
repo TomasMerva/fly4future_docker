@@ -1,5 +1,4 @@
-FROM ctumrs/mrs_uav_system:1.5.0
-
+FROM ctumrs/mrs_uav_system:stable
 ARG USERNAME=ros
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
