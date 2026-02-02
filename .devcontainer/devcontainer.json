@@ -13,13 +13,14 @@
     ],
     "runArgs": [
         "--name=ros2_jazzy_docker",
+        "--gpus=all",
         "--net=host", // Use host network for easier ROS/GUI communication
         "--ipc=host",
         "--pid=host", // Useful for process management/debugging
         "-e",
         "DISPLAY=${env:DISPLAY}", // Pass the host's DISPLAY variable
         "-v",
-        "/tmp/.X11-unix:/tmp/.X11-unix" // Mount the X11 socket
+        "/tmp/.X11-unix:/tmp/.X11-unix", // Mount the X11 socket
     ],
     "containerEnv": {
         "DISPLAY": "${env:DISPLAY}"

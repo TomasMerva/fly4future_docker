@@ -1,1 +1,3 @@
 .vscode
+ros_ws/src/*
+!ros_ws/src/.gitkeep

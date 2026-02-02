@@ -22,6 +22,8 @@ RUN apt-get update \
     build-essential \
     python-is-python3 \
     python3-pip \ 
+    vulkan-tools \
+    libvulkan-dev \
     && rm -rf /var/lib/apt/lists/*
 
 
