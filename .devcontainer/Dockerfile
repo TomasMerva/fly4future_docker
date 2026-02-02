@@ -40,15 +40,20 @@ RUN chown -R $USERNAME:$USER_GID /home/$USERNAME/ros_ws
 
 USER $USERNAME
 
+SHELL ["/usr/bin/zsh", "-c"]
+WORKDIR /home/$USERNAME/ros_ws
+
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+RUN pip install git+https://github.com/SimbeRobotics/colcon-ansi-colors --break-system-packages
 
-RUN echo "source /opt/ros/noetic/setup.zsh" >> /home/$USERNAME/.zshrc
-RUN echo "source /home/$USERNAME/ros_ws/devel/setup.zsh" >> /home/$USERNAME/.zshrc
+RUN echo 'source /opt/ros/jazzy/setup.zsh' >> ~/.zshrc \
+    && echo 'source ~/ros_ws/install/local_setup.zsh' >> ~/.zshrc \
+    && echo 'eval "$(register-python-argcomplete ros2)"' >> ~/.zshrc \
+    && echo 'eval "$(register-python-argcomplete colcon)"' >> ~/.zshrc \
+    && echo 'export COLCON_DEFAULT_OUTPUT_STYLE=catkin_tools' >> ~/.zshrc \ 
+    && echo "export GTEST_COLOR=1" >> ~/.zshrc \ 
+    && echo "export GTEST_OUTPUT=all" >> ~/.zshrc \ 
+    && echo 'export RMW_IMPLEMENTATION=rmw_zenoh_cpp' >> ~/.zshrc
 
-# CMD ["/bin/bash"]
-# ENTRYPOINT [ "/bin/zsh" ]
-# Set up the entrypoint
-# COPY ./entrypoint.sh /
-# ENTRYPOINT [ "/entrypoint.sh" ]
 
 CMD ["/usr/bin/zsh", "-l"]
