@@ -1,0 +1,39 @@
+volumes:
+  ros2_build_vol:
+  ros2_install_vol:
+  ros2_log_vol:
+
+services:
+  ros2_docker:
+    container_name: ${CONTAINER_NAME}
+    image: ros2_image
+    build:
+      dockerfile: docker/Dockerfile
+      context: ..
+      args:
+        - USERNAME=${USERNAME:-f4f}
+        - USER_UID=${USER_ID:-1000}
+        - USER_GID=${GROUP_ID:-1000}
+    hostname: ${CONTAINER_NAME}
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID}
+      # X11 forwarding
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      # Display forwarding
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      # ROS2 workspace
+      - ../ros_ws:/home/${USERNAME}/ros2_ws/src/
+      - ../bags:/home/${USERNAME}/ros2_ws/bags
+      - ros2_build_vol:/home/${USERNAME}/ros2_ws/build
+      - ros2_install_vol:/home/${USERNAME}/ros2_ws/install
+      - ros2_log_vol:/home/${USERNAME}/ros2_ws/log
+    network_mode: host          # gives the container the host's network stack
+    # for shipping, replace privileged with explicit devices:
+    # devices:
+    #   - /dev/ttyACM0:/dev/ttyACM0
+    #   - /dev/ttyUSB0:/dev/ttyUSB0
+    privileged: true            # fine for dev
+    command: sleep infinity     # keep the container alive

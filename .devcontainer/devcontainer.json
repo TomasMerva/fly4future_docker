@@ -1,38 +1,33 @@
 {
-    "name": "Robosurv ROS Noetic Development Container",
-    "privileged": true,
-    "remoteUser": "ros",
-    "build": {
-        "dockerfile": "Dockerfile"
-    },
-    "workspaceFolder": "/home/ros/ros_ws",
-    // "workspaceMount": "source=${localWorkspaceFolder}/ros_ws,target=/home/ros/ros_ws,type=bind",
-    "mounts": [
-        "source=${localWorkspaceFolder}/ros_ws/src,target=/home/ros/ros_ws/src,type=bind",
-        "source=/home/tomas/repos/fly4future/robosurv_core,target=/home/ros/ros_ws/src/robosurv_core,type=bind",
-        "source=${localWorkspaceFolder}/bags,target=/home/ros/bags,type=bind",
-        "source=${localWorkspaceFolder}/logs,target=/home/ros/logs,type=bind"
-    ],
-    "runArgs": [
-        "--net=host", // Use host network for easier ROS/GUI communication
-        "-e",
-        "DISPLAY=${env:DISPLAY}", // Pass the host's DISPLAY variable
-        "-v",
-        "/tmp/.X11-unix:/tmp/.X11-unix" // Mount the X11 socket
-    ],
-    "containerEnv": {
-        "DISPLAY": "${env:DISPLAY}"
-    },
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "llvm-vs-code-extensions.vscode-clangd",
-                "ms-python.python",
-                "ms-vscode.cpptools",
-                "redhat.vscode-xml",
-                "twxs.cmake"
-            ]
-        }
-    },
-    "postCreateCommand": "cd ~/ros_ws"
+  "name": "ROS2 Dev Container",
+  "dockerComposeFile": "../docker/docker-compose.yaml",
+  "service": "ros2_docker",
+  "workspaceFolder": "/home/ros2/ros2_ws/",
+  "shutdownAction": "none",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-python.python",
+        "KylinIdeTeam.cmake-intellisence",
+        "esbenp.prettier-vscode",
+        "bierner.github-markdown-preview",
+        "Ranch-Hand-Robotics.rde-pack"
+      ],
+      "settings": {
+        "remote.autoForwardPorts": false,
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "clangd.arguments": [
+          "--compile-commands-dir=${workspaceFolder}/../../build",
+          "--background-index",
+          "--clang-tidy",
+          "--header-insertion=iwyu",
+          "--log=info"
+        ]
+      }
+    }
+  }
 }
