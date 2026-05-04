@@ -25,7 +25,7 @@ services:
       # Display forwarding
       - /tmp/.X11-unix:/tmp/.X11-unix
       # ROS2 workspace
-      - ../ros_ws:/home/${USERNAME}/ros2_ws/src/
+      - ../ros_packages:/home/${USERNAME}/ros2_ws/src/
       - ../bags:/home/${USERNAME}/ros2_ws/bags
       - ros2_build_vol:/home/${USERNAME}/ros2_ws/build
       - ros2_install_vol:/home/${USERNAME}/ros2_ws/install
